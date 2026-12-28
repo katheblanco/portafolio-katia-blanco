@@ -618,10 +618,10 @@
 @media(max-width:760px){.highlights-section .in3d-heading{grid-template-columns:max-content 85px}.highlights-section .in3d-heading .cinema-host{height:95px}}
 
 /* Autoría en la portada */
-.author-credit{display:flex;align-items:center;justify-content:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);text-align:left}
-.author-credit-label{font:10px var(--mono);letter-spacing:.12em;color:var(--muted)}
-.author-credit p{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0}
-.author-credit strong{font:600 clamp(15px,1.5vw,21px) var(--serif)}
-.author-credit p span{font:12px var(--sans);color:#53554e}
-.author-credit em{font:600 italic 1.15em var(--serif);color:#a81780}
-@media(max-width:600px){.author-credit{align-items:flex-start;gap:10px}.author-credit p{flex-direction:column}}
+.author-credit{display:flex;align-items:center;justify-content:center;gap:18px;padding:18px 12px;border-bottom:1px solid var(--line);text-align:center}
+.author-credit-label{font:11px var(--mono);letter-spacing:.14em;color:#745c78}
+.author-credit-names{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:5px 18px}
+.author-credit-names strong{font:600 clamp(16px,1.5vw,22px)/1.3 var(--serif);color:var(--ink)}
+.author-credit-alias{font:13px/1.4 var(--sans);color:#53554e}
+.author-credit-alias em{font:600 italic 1.25em var(--serif);color:#a81780}
+@media(max-width:600px){.author-credit,.author-credit-names{flex-direction:column;align-items:center;gap:5px}.author-credit{padding:14px 8px}}
