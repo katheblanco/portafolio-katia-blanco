@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <defs>
+    <g id="column" fill="#55483c" font-family="Georgia, serif" font-size="8">
+      <text y="9">La forma y el color cuentan historias.</text>
+      <text y="20">Cada línea propone una nueva mirada</text>
+      <text y="31">sobre el arte y sus posibilidades.</text>
+      <text y="42">El diseño reúne ideas, imágenes</text>
+      <text y="53">y palabras en una misma página.</text>
+      <text y="64">Una composición editorial nace</text>
+      <text y="75">del diálogo entre sus elementos.</text>
+      <text y="86">El espacio también forma parte</text>
+      <text y="97">de la historia que se comparte.</text>
+      <text y="108">El punto, la línea y el plano</text>
+      <text y="119">dan vida a distintos lenguajes.</text>
+      <text y="130">Las imágenes acompañan el texto</text>
+      <text y="141">y abren nuevas perspectivas.</text>
+      <text y="152">El oficio de diseñar se expresa</text>
+      <text y="163">en los detalles de cada página.</text>
+    </g>
+  </defs>
+  <g fill="#55483c" stroke="#55483c">
+    <path d="M16 18H704 M16 22H704 M16 205H704 M16 209H704 M16 414H704" fill="none" stroke-width="1"/>
+    <path d="M244 32V194 M476 32V194 M244 220V402 M476 220V402" fill="none" stroke-width=".7"/>
+    <g stroke="none" font-family="Georgia, serif" font-weight="bold">
+      <text x="18" y="42" font-size="15">Arte y diseño</text>
+      <text x="252" y="42" font-size="15">La página visual</text>
+      <text x="484" y="42" font-size="15">Notas de edición</text>
+      <text x="18" y="234" font-size="15">Ideas en papel</text>
+      <text x="252" y="234" font-size="15">Trazos y formas</text>
+      <text x="484" y="234" font-size="15">Archivo gráfico</text>
+    </g>
+    <g stroke="none">
+      <use href="#column" x="18" y="48"/><use href="#column" x="252" y="48"/><use href="#column" x="484" y="48"/>
+      <use href="#column" x="18" y="240"/><use href="#column" x="252" y="240"/><use href="#column" x="484" y="240"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaff">
+  <meta name="description" content="Un recorrido ilustrado por las ideas, proyectos y trayectoria de Katia, diseñadora gráfica.">
+  <title>Katia Blanco — Ilustración y diseño gráfico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="script.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="masthead-mini" href="#inicio" aria-label="Ir al inicio">EL ARTE HOY <span>✳</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú"><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <a class="character-link" href="#sobre-mi"><img src="assets/personaje/pose-1.png" alt="" aria-hidden="true"><span>Sobre mí</span></a>
+      <details class="header-projects" data-topic-menu>
+        <summary class="character-link"><img src="assets/personaje/pose-3.png" alt="" aria-hidden="true"><span>Lo más destacado</span><b aria-hidden="true">⌄</b></summary>
+        <div class="topic-panel" id="topic-panel">
+          <p class="topic-panel-title">Explorar proyectos</p>
+          <a class="topic-direct" href="#destacados">Ver todos</a>
+          <a class="topic-direct" href="#proyecto-acbs">ACBS Chapter Colombia</a>
+          <details class="topic-group"><summary>Publicaciones</summary><div><a href="#proyecto-periodico">Periódico editorial</a><a href="#proyecto-catalogo">Catálogo Florence</a></div></details>
+          <details class="topic-group"><summary>Ilustración</summary><div><a href="#proyecto-moda">Libro de moda</a><a href="#ilustracion-propia">Recuerdos en trazos y pintura</a><a href="#personajes-ia">Katia + Tangerine</a></div></details>
+          <a class="topic-direct" href="#publicidad">Publicidad</a>
+          <a class="topic-direct" href="#ia-integrada">Una nueva alIAda</a>
+          <a class="topic-direct" href="#empaques">Cajitas y regalitos</a>
+          <a class="topic-direct" href="#radio-8-9">Estación 8/9</a>
+          <a class="topic-direct" href="#in3d">IN3D</a>
+          <a class="topic-direct" href="#toda-una-influencer">Toda una influencer ;)</a>
+          <a class="topic-direct" href="#healthy-tangerine">Healthy Tangerine</a>
+        </div>
+      </details>
+      <button class="character-link nav-contact" type="button" data-open-chat aria-controls="contact-chat"><img src="assets/personaje/pose-5.png" alt="" aria-hidden="true"><span>Contáctame <b>↗</b></span></button>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="front-page section-shell page-view is-active" id="inicio" aria-labelledby="headline">
+      <div class="issue-line"><span>EDICIÓN PERSONAL · N.º 001</span><span class="today-date">FUSAGASUGÁ, COLOMBIA</span><span>DISEÑO CON IMAGINACIÓN</span></div>
+      <div class="masthead"><span class="masthead-star">✳</span><p>El Mundo de Katia Blanco <br>en imágenes</p><span class="masthead-star">✳</span></div>
+      <div class="rule-heavy"></div>
+      <div class="front-grid">
+        <div class="front-copy">
+          <p class="eyebrow"><span class="live-dot"></span> DISEÑO GRÁFICO · ILUSTRACIÓN · NARRATIVA VISUAL</p>
+          <h1 id="headline"><span class="headline-light">Dibujo</span><br><span class="headline-heavy">ideas.</span><br><span class="headline-light">Les doy</span><br><em>vida</em><br><span class="headline-light">y las</span> <em class="headline-heavy">cuento.</em></h1>
+          <p class="intro">Un recorrido entre trazos, personajes y proyectos. Este es mi universo creativo, contado página por página.</p>
+          <a class="text-link" href="#destacados">Explorar mis historias <span>↓</span></a>
+        </div>
+        <div class="cover-art animation-feature">
+          <div class="animation-frame project-image-frame">
+            <span class="animation-kicker">PROYECTO EDITORIAL · 2023</span>
+            <img class="project-hero-image" src="assets/proyectos/periodico-kandinsky-portada.jpg" alt="Página del periódico Vasiliémos a lo Kandinski, sobre el artista y los conceptos de línea, punto y plano">
+          </div>
+          <button class="hero-project-open" type="button" data-open-project data-project-title="Vasiliémos a lo Kandinski" data-project-pdf="assets/proyectos/periodico-kandinsky.pdf">Ver proyecto completo <span>↗</span></button>
+          <span class="side-note">IMAGINACIÓN<br>EN CADA DETALLE ↗</span>
+        </div>
+      </div>
+      <div class="front-footer"><span>DISEÑO GRÁFICO · ILUSTRACIÓN · PERSONAJES</span><a href="#sobre-mi" aria-label="Continuar a sobre mí">DESLIZA PARA LEER ↓</a><span>LECTURA: 3 MIN</span></div>
+      <a class="instagram-section-link" href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer"><span>OTRO UNIVERSO CREATIVO</span><strong>Healthy Tangerine <b>↗</b></strong><small>Diseño, videos y productos VitalHealth para niños</small></a>
+    </section>
+
+    <section class="about-section section-shell page-view" id="sobre-mi" aria-labelledby="about-title">
+      <div class="section-top"><span>01 — ENTRE TRAZOS Y PÁGINAS</span><span>PERFIL</span></div>
+      <div class="about-grid">
+        <div class="about-heading"><p class="eyebrow">LA PERSONA DETRÁS DE LOS TRAZOS</p><h2 id="about-title">Hola, soy <em>Katia.</em></h2><figure class="about-portrait about-editorial-cover"><img src="assets/proyectos/katia-portada-editorial-actualizada.jpeg" alt="Portada editorial con el retrato de Katia y su personaje ilustrado sobre el hombro" loading="lazy" decoding="async"><figcaption>KATIA BLANCO · PORTADA EDITORIAL</figcaption></figure><div class="stamp">ILUSTRADORA<br>DE IDEAS</div></div>
+        <div class="about-body"><div class="magazine-spread">
+          <article class="magazine-page magazine-profile" aria-label="Página de perfil creativo">
+          <div class="magazine-running-head"><span>PERFIL CREATIVO</span><span>01</span></div>
+          <p class="dropcap">Me gusta convertir ideas en imágenes y personajes con personalidad. Dibujo para explorar mundos, contar historias y compartir un poco de cómo veo las cosas.</p><p>Soy diseñadora gráfica y la ilustración es una parte esencial de mi universo creativo. En estas páginas reúno proyectos, experimentos y aprendizajes que forman parte de mi recorrido.</p>
+          <div class="skills"><span>IDENTIDAD VISUAL</span><span>DISEÑO DE IDENTIDAD DE MARCA</span><span>DISEÑO EDITORIAL</span><span>DISEÑO Y DESARROLLO WEB</span><span>ILUSTRACIÓN</span><span>DIRECCIÓN DE ARTE</span></div>
+          </article>
+          <article class="magazine-page magazine-tools" aria-labelledby="toolkit-title">
+          <div class="magazine-running-head"><span>EN EL ESTUDIO</span><span>02</span></div>
+          <div class="toolkit" aria-labelledby="toolkit-title">
+            <div class="toolkit-heading"><span class="toolkit-mark" aria-hidden="true">✳</span><div><p class="eyebrow">MI CAJA DE HERRAMIENTAS</p><h3 id="toolkit-title">Ideas en buenas manos.</h3></div></div>
+            <ul class="tool-list">
+              <li><span class="tool-number">01</span><span>Suite Adobe</span><small>DISEÑO · IMAGEN · VIDEO</small></li>
+              <li><span class="tool-number">02</span><span>CapCut y Canva</span><small>CONTENIDO · COMPOSICIÓN</small></li>
+              <li><span class="tool-number">03</span><span>Herramientas de IA</span><small>EXPLORACIÓN · IDEACIÓN</small></li>
+              <li><span class="tool-number">04</span><span>Me adapto a cualquier interfaz para diseñar el contenido que sea</span></li>
+            </ul>
+          </div>
+          <a class="text-link" href="#contacto">Sigamos dibujando historias <span>↗</span></a>
+          </article>
+        </div>
+        <div class="game-feature">
+          <div><p class="eyebrow">EXPERIENCIA INTERACTIVA</p><h3>Katia en vuelo</h3><p>Un pequeño videojuego para explorar mi pasión por crear mundos interactivos.</p></div>
+          <button type="button" class="game-open" data-open-game>Jugar ahora <span aria-hidden="true">↗</span></button>
+        </div>
+        </div>
+      </div>
+      <div class="pull-quote"><span>“</span><p>Cada trazo puede abrir la puerta a un mundo nuevo.</p><span class="quote-credit">— MI MANERA DE CREAR</span><img class="quote-character" src="assets/personaje/pose-4.png" alt="Katia sonríe con emoción"></div>
+      <a class="instagram-section-link" href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer"><span>OTRO UNIVERSO CREATIVO</span><strong>Healthy Tangerine <b>↗</b></strong><small>Diseño, videos y productos VitalHealth para niños</small></a>
+    </section>
+
+    <section class="highlights-section section-shell page-view" id="destacados" aria-labelledby="work-title">
+      <div class="section-top"><span>02 — ARCHIVO DE PROYECTOS</span><span>LO MÁS DESTACADO</span></div>
+      <section class="acbs-feature" id="proyecto-acbs" aria-labelledby="acbs-title">
+        <div class="acbs-scene">
+          <div class="acbs-scene-copy">
+            <p class="acbs-kicker">PROYECTO DESTACADO · DISEÑO WEB</p>
+            <h3 id="acbs-title">ACBS Chapter <em>Colombia.</em></h3>
+            <p>Primera Conferencia Regional Latinoamericana de Ciencias Conductuales Contextuales</p>
+            <a class="acbs-visit" href="https://cienciassociales.uniandes.edu.co/acbs-chapter-colombia-conferencia-regional-latam/" target="_blank" rel="noopener noreferrer">Visitar la página oficial <span aria-hidden="true">↗</span></a>
+          </div>
+          <img class="acbs-mascot" src="assets/proyectos/acbs-colombia/seneca.png" alt="Séneca, mascota de la identidad visual del proyecto" decoding="async">
+        </div>
+        <div class="acbs-details">
+          <div><p class="eyebrow">MI PROYECTO PRINCIPAL</p><h4>Una experiencia web para un encuentro regional.</h4></div>
+          <p>Diseñé la página web de la conferencia de ACBS Chapter Colombia, organizada junto con la Universidad de los Andes. El sitio reúne información del encuentro, su programación y los participantes para una comunidad interesada en las ciencias conductuales contextuales.</p>
+        </div>
+      </section>
+      <section class="newspaper-section" aria-labelledby="work-title">
+      <div class="work-intro"><div><p class="eyebrow">IDEAS QUE TOMARON FORMA</p><h2 id="work-title">En primera<br><em>plana.</em></h2></div><p>Del periódico sobre Kandinski y pioneros como Dicken Castro al libro de figurines de moda: diseño, ilustración y narrativa visual.</p></div>
+      <div class="project-list">
+        <article class="project-card real-project" id="proyecto-periodico">
+          <div class="project-visual kandinsky-project-cover"><span class="project-label">DISEÑO EDITORIAL · 2023</span><img src="assets/proyectos/periodico-kandinsky-portada.jpg" alt="Portada interior del periódico dedicado a Vasili Kandinski"></div>
+          <div class="project-meta"><span class="project-index">01 / PERIÓDICO</span><h3>Vasiliémos a lo Kandinski</h3><p>Un proyecto editorial sobre Vasili Kandinski y su manera de comprender la línea, el punto y el plano en el arte.</p><button class="project-open" type="button" data-open-project data-project-title="Vasiliémos a lo Kandinski" data-project-pdf="assets/proyectos/periodico-kandinsky.pdf">Ver proyecto completo <span>↗</span></button></div>
+        </article>
+        <article class="project-card real-project" id="proyecto-moda">
+          <div class="project-visual kandinsky-project-cover"><span class="project-label">ILUSTRACIÓN DE MODA</span><img src="assets/proyectos/plan-de-moda-figurines-portada.jpg" alt="Ilustración de moda de la colección Plan de Moda"></div>
+          <div class="project-meta"><span class="project-index">02 / LIBRO ILUSTRADO</span><h3>Plan de Moda — Figurines</h3><p>Libro de ilustraciones de moda: una colección de figurines que explora siluetas, prendas y propuestas de estilo.</p><button class="project-open" type="button" data-open-project data-project-title="Plan de Moda — Figurines" data-project-pdf="assets/proyectos/plan-de-moda-figurines.pdf">Ver libro completo <span>↗</span></button></div>
+        </article>
+        <article class="project-card real-project" id="proyecto-catalogo">
+          <div class="project-visual kandinsky-project-cover florence-project-cover"><span class="project-label">CATÁLOGO DE PRODUCTO</span><img src="assets/proyectos/catalogo-florence-portada.png" alt="Doble página del catálogo Florence con productos de maquillaje e ilustración fotográfica"></div>
+          <div class="project-meta"><span class="project-index">03 / CATÁLOGO</span><h3>Maquillaje para toda ocasión</h3><p>Catálogo de productos Florence que combina fotografía, color y composición editorial para presentar una colección de maquillaje.</p><button class="project-open" type="button" data-open-project data-project-title="Catálogo Florence" data-project-pdf="assets/proyectos/catalogo-florence.pdf">Ver catálogo completo <span>↗</span></button></div>
+        </article>
+      </div>
+      </section>
+      <section class="poker-campaign" id="publicidad" aria-labelledby="poker-campaign-title">
+        <div class="campaign-heading"><div><p class="eyebrow">04 — CAMPAÑA PUBLICITARIA</p><h3 id="poker-campaign-title">Poker, <em>el amigo que nunca falla ;)</em></h3></div><p>Seis piezas para celebrar a ese parcero que siempre está: en los buenos momentos y en los no tan buenos.</p></div>
+        <div class="poker-formats">
+        <div class="poker-format poker-vertical">
+        <h4>Piezas verticales</h4>
+        <div class="campaign-carousel" data-carousel aria-label="Piezas verticales de POKER">
+          <div class="carousel-window" data-carousel-window tabindex="0" aria-label="Anuncios verticales de POKER">
+            <div class="carousel-track" data-carousel-track>
+              <figure class="campaign-slide"><img src="assets/proyectos/campana-poker/01-sonrojar.jpg" alt="Anuncio POKER: ¿No sabe cómo hacerla sonrojar? Mejor cómprele una roja"><figcaption>01 / Una roja para sonrojar</figcaption></figure>
+              <figure class="campaign-slide"><img src="assets/proyectos/campana-poker/02-el-parcero.jpg" alt="Anuncio POKER con Don Ramón y el texto: ya sabe quién es ese parcero que no falla"><figcaption>02 / El parcero que no falla</figcaption></figure>
+              <figure class="campaign-slide"><img src="assets/proyectos/campana-poker/03-torre-de-pastel.jpg" alt="Anuncio POKER: celebra cada cumpleaños con una torre de cerveza"><figcaption>03 / Una torre de pastel</figcaption></figure>
+            </div>
+          </div>
+          <div class="campaign-controls">
+            <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Anuncio vertical anterior">←</button>
+            <span class="campaign-counter" data-carousel-counter aria-live="off">01 / 03</span>
+            <button class="carousel-arrow" type="button" data-carousel-next aria-label="Siguiente anuncio vertical">→</button>
+            <button class="carousel-toggle" type="button" data-carousel-toggle aria-pressed="true">Pausar movimiento</button>
+          </div>
+        </div>
+        </div>
+        <div class="poker-format poker-horizontal">
+        <div class="poker-character" aria-hidden="true"><img src="assets/proyectos/poker-personaje-cerveza-nuevo.png" alt="" loading="lazy" decoding="async"></div>
+        <h4>Piezas horizontales</h4>
+        <div class="campaign-carousel" data-carousel aria-label="Piezas horizontales de POKER">
+          <div class="carousel-window" data-carousel-window tabindex="0" aria-label="Anuncios horizontales de POKER">
+            <div class="carousel-track" data-carousel-track>
+              <figure class="campaign-slide"><img src="assets/proyectos/campana-poker/04-pa-las-que-sea.png" alt="Anuncio horizontal POKER: para las que sea, incluso el trabajo pesado o un parcial difícil"><figcaption>04 / POKER pa’ las que sea</figcaption></figure>
+              <figure class="campaign-slide"><img src="assets/proyectos/campana-poker/05-parcero-falla.png" alt="Anuncio POKER: el parcero que nunca te falla en el parche"><figcaption>05 / El parcero que nunca falla</figcaption></figure>
+              <figure class="campaign-slide"><img src="assets/proyectos/campana-poker/06-no-abandona.png" alt="Anuncio POKER: el real que nunca te abandona"><figcaption>06 / El real que nunca te abandona</figcaption></figure>
+            </div>
+          </div>
+          <div class="campaign-controls">
+            <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Anuncio horizontal anterior">←</button>
+            <span class="campaign-counter" data-carousel-counter aria-live="off">01 / 03</span>
+            <button class="carousel-arrow" type="button" data-carousel-next aria-label="Siguiente anuncio horizontal">→</button>
+            <button class="carousel-toggle" type="button" data-carousel-toggle aria-pressed="true">Pausar movimiento</button>
+          </div>
+        </div>
+        </div>
+        </div>
+      </section>
+      <section class="ai-integrated" id="ia-integrada" aria-labelledby="ai-integrated-title">
+        <div class="ai-section-kicker"><span>05 — EXPERIMENTACIÓN VISUAL</span><span>IA INTEGRADA</span></div>
+        <div class="ai-heading"><h3 id="ai-integrated-title">Una nueva <em>alIAda</em></h3><p>Retratos, escenas y personajes en una exploración que mezcla fotografía e ilustración.</p></div>
+        <div class="ai-gallery-columns">
+        <div class="ai-gallery-block">
+          <div class="ai-gallery-label"><h4>01 — Fotografías</h4><span>RETRATOS · ESCENAS · BRUCE</span></div>
+          <div class="card-deck" data-card-deck aria-label="Mazo de fotografías con IA integrada">
+            <div class="deck-stage">
+              <div class="deck-box" aria-hidden="true"><span>ARCHIVO VISUAL</span><b>IA / FOTO</b></div>
+              <figure class="ai-photo-card deck-card is-front" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/01-katia-y-bruce.jpeg" alt="Katia junto a Bruce, su perro" loading="lazy" decoding="async"><figcaption>Katia y Bruce</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/02-retrato-lila.jpeg" alt="Retrato de Katia con una blusa lila" loading="lazy" decoding="async"><figcaption>Retrato en lila</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/03-retrato-amarillo.jpeg" alt="Retrato de Katia con una camiseta amarilla" loading="lazy" decoding="async"><figcaption>Luz cálida</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/04-encuentro-grupal-apaisado.jpeg" alt="Fotografía grupal en un encuentro de danza y percusión" loading="lazy" decoding="async"><figcaption>Un encuentro en grupo</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/05-encuentro-grupal.jpeg" alt="Retrato grupal de mujeres en un espacio de danza y percusión" loading="lazy" decoding="async"><figcaption>Retrato colectivo</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/07-retrato-festivo.jpeg" alt="Retrato festivo de Katia junto a un árbol de Navidad" loading="lazy" decoding="async"><figcaption>Escena festiva</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/08-retrato-negro.jpeg" alt="Retrato de Katia con una camiseta negra" loading="lazy" decoding="async"><figcaption>Retrato en negro</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/09-retrato-cafe.jpeg" alt="Retrato de Katia en una cafetería" loading="lazy" decoding="async"><figcaption>En la cafetería</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/10-retrato-blanco.jpeg" alt="Retrato de Katia con blusa negra y fondo claro" loading="lazy" decoding="async"><figcaption>Estudio de luz</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/12-bruce-retrato.jpeg" alt="Primer plano de Bruce cuando era cachorro" loading="lazy" decoding="async"><figcaption>Primer plano de Bruce</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/13-katia-y-acompanante.jpeg" alt="Retrato de Katia junto a un acompañante" loading="lazy" decoding="async"><figcaption>Retrato en pareja</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/14-retrato-sonrisa.jpeg" alt="Retrato sonriente de Katia en una cafetería" loading="lazy" decoding="async"><figcaption>Una sonrisa</figcaption></figure>
+              <figure class="ai-photo-card deck-card" data-deck-card><img src="assets/proyectos/ia-integrada/fotografias/15-retrato-moda.jpeg" alt="Retrato de Katia con blusa negra y pantalón blanco" loading="lazy" decoding="async"><figcaption>Estilo cotidiano</figcaption></figure>
+            </div>
+            <div class="deck-controls"><button type="button" data-deck-prev aria-label="Carta anterior">←</button><span data-deck-counter aria-live="polite">01 / 13</span><button type="button" data-deck-next aria-label="Sacar siguiente carta">→</button><button class="deck-draw" type="button" data-deck-next>Otra foto</button></div>
+          </div>
+        </div>
+        <div class="ai-gallery-block ai-illustration-block" id="personajes-ia">
+          <div class="ai-gallery-label"><h4>02 — Ilustraciones integradas</h4><span>KATIA + TANGERINE</span></div>
+          <div class="card-deck illustration-deck" data-card-deck aria-label="Mazo de ilustraciones integradas">
+            <div class="deck-stage">
+              <div class="deck-box" aria-hidden="true"><span>TANGERINE</span><b>IA / ILUSTRA</b></div>
+              <figure class="ai-illustration-card deck-card is-front" data-deck-card><div><img src="assets/proyectos/ia-integrada/ilustraciones/01-retrato-con-tangerine-acostada.jpeg" alt="Retrato de Katia recostada, acompañado por una versión ilustrada de Tangerine" loading="lazy" decoding="async"></div><figcaption><span>01 / PERSONAJE EN ESCENA</span><strong>Tangerine se suma al retrato</strong></figcaption></figure>
+              <figure class="ai-illustration-card deck-card" data-deck-card><div><img src="assets/proyectos/ia-integrada/ilustraciones/02-retrato-con-tangerine-sentada.jpeg" alt="Retrato de Katia con Tangerine ilustrada en primer plano" loading="lazy" decoding="async"></div><figcaption><span>02 / RETRATO ILUSTRADO</span><strong>Un personaje dentro de mi mundo</strong></figcaption></figure>
+            </div>
+            <div class="deck-controls"><button type="button" data-deck-prev aria-label="Carta ilustrada anterior">←</button><span data-deck-counter aria-live="polite">01 / 02</span><button type="button" data-deck-next aria-label="Sacar siguiente ilustración">→</button><button class="deck-draw" type="button" data-deck-next>Otra ilustración</button></div>
+          </div>
+        </div>
+        </div>
+      </section>
+      <section class="original-illustrations" id="ilustracion-propia" aria-labelledby="original-illustrations-title">
+        <div class="original-heading"><div><p class="eyebrow">06 — DIBUJO, COLOR Y RELATO</p><h3 id="original-illustrations-title">Recuerdos en <em>trazos y pintura.</em></h3></div><p>Una selección de obras hechas por mí: personajes, paisajes, escenas y estudios ilustrados.</p></div>
+        <div class="campaign-carousel original-carousel" data-carousel aria-label="Ilustraciones originales de Katia">
+          <div class="carousel-window" data-carousel-window tabindex="0" aria-label="Galería de ilustraciones originales">
+            <div class="carousel-track" data-carousel-track>
+              <figure class="original-slide" data-carousel-slide><div class="original-art"><img src="assets/proyectos/ilustraciones-originales/01-senderos-andinos.jpg" alt="Paisaje de montañas andinas con pequeños personajes recorriendo sus senderos" loading="lazy" decoding="async"></div><figcaption><span>01 / PAISAJE ILUSTRADO</span><strong>Senderos andinos</strong></figcaption></figure>
+              <figure class="original-slide" data-carousel-slide><div class="original-art"><img src="assets/proyectos/ilustraciones-originales/02-dia-en-familia.png" alt="Ilustración de una familia reunida alrededor de una mesa para compartir la comida" loading="lazy" decoding="async"></div><figcaption><span>02 / ESCENA COTIDIANA</span><strong>Un día en familia</strong></figcaption></figure>
+              <figure class="original-slide" data-carousel-slide><div class="original-art"><img src="assets/proyectos/ilustraciones-originales/03-retrato-de-bruce.jpg" alt="Retrato ilustrado de Bruce sobre un fondo rosado" loading="lazy" decoding="async"></div><figcaption><span>03 / RETRATO</span><strong>Bruce</strong></figcaption></figure>
+              <figure class="original-slide" data-carousel-slide><div class="original-art"><img src="assets/proyectos/ilustraciones-originales/04-naturaleza-muerta-frutas.jpg" alt="Estudio ilustrado de frutas en una composición de naturaleza muerta" loading="lazy" decoding="async"></div><figcaption><span>04 / ESTUDIO DE COLOR</span><strong>Frutas de temporada</strong></figcaption></figure>
+              <figure class="original-slide" data-carousel-slide><div class="original-art"><img src="assets/proyectos/ilustraciones-originales/05-puesto-de-mercado.jpg" alt="Ilustración editorial de un puesto de mercado colombiano de 1889" loading="lazy" decoding="async"></div><figcaption><span>05 / ILUSTRACIÓN EDITORIAL</span><strong>Puesto de mercado · Colombia, 1889</strong></figcaption></figure>
+              <figure class="original-slide" data-carousel-slide><div class="original-art"><img src="assets/proyectos/ilustraciones-originales/06-bruce-retrato-ilustrado.jpg" alt="Retrato cercano de Bruce, ilustrado sobre fondo amarillo claro" loading="lazy" decoding="async"></div><figcaption><span>06 / RETRATO ILUSTRADO</span><strong>Bruce, de cerca</strong></figcaption></figure>
+            </div>
+          </div>
+          <div class="campaign-controls">
+            <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Ilustración anterior">←</button>
+            <span class="campaign-counter" data-carousel-counter aria-live="off">01 / 06</span>
+            <button class="carousel-arrow" type="button" data-carousel-next aria-label="Siguiente ilustración">→</button>
+            <button class="carousel-toggle" type="button" data-carousel-toggle aria-pressed="true">Pausar movimiento</button>
+          </div>
+        </div>
+      </section>
+      <section class="packaging-section" id="empaques" aria-labelledby="packaging-title">
+        <div class="packaging-heading">
+          <img src="assets/proyectos/empaques/personaje-vendedora.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div><p class="eyebrow">07 — DISEÑO DE EMPAQUES</p><h3 id="packaging-title">Cajitas y <em>regalitos.</em></h3><p>Propuestas de empaque para juegos de mesa y chocolates, presentadas en mockups para explorar su diseño en volumen.</p></div>
+          <img src="assets/proyectos/empaques/personaje-dulces.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        </div>
+        <div class="packaging-grid">
+          <article class="packaging-card">
+            <p class="eyebrow">01 / JUEGO DE MESA</p><h4>Riquezas de Colombia</h4>
+            <div class="campaign-carousel packaging-carousel" data-carousel aria-label="Vistas de Riquezas de Colombia">
+              <div class="carousel-window" data-carousel-window tabindex="0" aria-label="Galería de vistas del empaque">
+                <div class="carousel-track" data-carousel-track>
+                  <figure class="campaign-slide"><img src="assets/proyectos/empaques/riquezas-frente.webp" alt="Vista frontal en perspectiva del empaque Riquezas de Colombia" loading="lazy" decoding="async"><figcaption>Vista frontal</figcaption></figure>
+                  <figure class="campaign-slide"><img src="assets/proyectos/empaques/riquezas-reverso.webp" alt="Vista posterior del empaque con instrucciones" loading="lazy" decoding="async"><figcaption>Vista posterior</figcaption></figure>
+                </div>
+              </div>
+              <div class="campaign-controls">
+                <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Vista anterior">←</button>
+                <span class="campaign-counter" data-carousel-counter aria-live="off">01 / 02</span>
+                <button class="carousel-arrow" type="button" data-carousel-next aria-label="Siguiente vista">→</button>
+                <button class="carousel-toggle" type="button" data-carousel-toggle aria-pressed="true">Pausar movimiento</button>
+              </div>
+            </div>
+          </article>
+          <article class="packaging-card">
+            <p class="eyebrow">02 / CHOCOLATES</p><h4>Heart Chocolate</h4>
+            <div class="campaign-carousel packaging-carousel" data-carousel aria-label="Vistas de Heart Chocolate">
+              <div class="carousel-window" data-carousel-window tabindex="0" aria-label="Galería del empaque Heart Chocolate">
+                <div class="carousel-track" data-carousel-track>
+                  <figure class="campaign-slide"><img src="assets/proyectos/empaques/heart-chocolate-cerrado.webp" alt="Caja de chocolates en forma de corazón cerrada" loading="lazy" decoding="async"><figcaption>Vista exterior</figcaption></figure>
+                  <figure class="campaign-slide"><img src="assets/proyectos/empaques/heart-chocolate-abierto.webp" alt="Caja de corazón abierta con chocolates de coco" loading="lazy" decoding="async"><figcaption>Empaque abierto</figcaption></figure>
+                  <figure class="campaign-slide"><img src="assets/proyectos/empaques/heart-chocolate-base.webp" alt="Vista de la base del empaque con información del producto" loading="lazy" decoding="async"><figcaption>Vista de la base</figcaption></figure>
+                </div>
+              </div>
+              <div class="campaign-controls">
+                <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Vista anterior de Heart Chocolate">←</button>
+                <span class="campaign-counter" data-carousel-counter aria-live="off">01 / 03</span>
+                <button class="carousel-arrow" type="button" data-carousel-next aria-label="Siguiente vista de Heart Chocolate">→</button>
+                <button class="carousel-toggle" type="button" data-carousel-toggle aria-pressed="true">Pausar movimiento</button>
+              </div>
+            </div>
+          </article>
+          <article class="packaging-card">
+            <p class="eyebrow">03 / JUEGO DE CARTAS</p><h4>Colgi Te Pregunta</h4>
+            <figure class="packaging-static"><div class="packaging-image"><img src="assets/proyectos/empaques/colgi-te-pregunta.webp" alt="Mockup de la caja de Colgi Te Pregunta junto a sus cartas" loading="lazy" decoding="async"></div><figcaption>Empaque y cartas</figcaption></figure>
+          </article>
+        </div>
+      </section>
+      <p class="edit-note">CAMPAÑA POKER · IA INTEGRADA · ILUSTRACIÓN PROPIA · EMPAQUES</p>
+      <section class="radio-section" id="radio-8-9" aria-labelledby="radio-title">
+        <div class="radio-heading">
+          <div><p class="eyebrow">08 — PRODUCCIÓN AUDIOVISUAL</p><h3 id="radio-title">Estación <em>8/9</em></h3></div>
+          <p>Una colección de animación, contenido creativo y piezas audiovisuales.</p>
+        </div>
+        <div class="orbit-scene" hidden>
+          <div class="orbit-universe" aria-label="Mapa de planetas audiovisuales">
+            <div class="orbit-ring orbit-ring-outer" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-inner" aria-hidden="true"></div>
+            <div class="orbit-center"><span class="orbit-sun" aria-hidden="true"><img class="orbit-astronaut" src="assets/proyectos/radio-8-9/katia-astronauta.png" alt="" decoding="async"></span><strong>Estación 8/9</strong><small>Elige un planeta</small></div>
+            <div class="orbit-planets"></div>
+          </div>
+          <div class="orbit-toolbar"><span>MAPA AUDIOVISUAL · 05 PLANETAS</span><div class="orbit-actions"><button type="button" class="orbit-view" aria-pressed="false">Ver galería</button><button type="button" class="orbit-motion" aria-pressed="false">Pausar órbita</button></div></div>
+        </div>
+        <button class="orbit-close" type="button" hidden>Volver al mapa ↑</button>
+        <div class="radio-gallery">
+          <div class="radio-landscape" aria-label="Videos horizontales">
+            <figure class="radio-piece">
+              <video controls playsinline preload="metadata" aria-label="Lipsync corregido"><source src="assets/proyectos/radio-8-9/lipsync.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video>
+              <figcaption><span>01 / ANIMACIÓN 2D</span><strong>Lipsync corregido</strong></figcaption>
+            </figure>
+            <figure class="radio-piece">
+              <video controls playsinline preload="metadata" aria-label="El Castillo de Barbie y ositos"><source src="assets/proyectos/radio-8-9/castillo-de-barbie.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video>
+              <figcaption><span>02 / VIDEO</span><strong>El Castillo de Barbie y ositos</strong></figcaption>
+            </figure>
+            <figure class="radio-piece">
+              <video controls playsinline preload="metadata" aria-label="Los 12 principios de animación con Gotchi"><source src="assets/proyectos/radio-8-9/actividad-de-reconocimiento.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video>
+              <figcaption><span>03 / ANIMACIÓN 2D</span><strong>Los 12 principios de animación con Gotchi</strong></figcaption>
+            </figure>
+          </div>
+          <div class="radio-portrait" aria-label="Videos verticales">
+            <figure class="radio-piece">
+              <video controls playsinline preload="metadata" aria-label="Llegó Einstein Kids"><source src="assets/proyectos/radio-8-9/llego-einstein-kids.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video>
+              <figcaption><span>04 / CONTENIDO VERTICAL</span><strong>Llegó Einstein Kids</strong></figcaption>
+            </figure>
+            <figure class="radio-piece">
+              <video controls playsinline preload="metadata" aria-label="Einstein Kids Nanotecnología"><source src="assets/proyectos/radio-8-9/einstein-kids-nanotecnologia.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video>
+              <figcaption><span>05 / CONTENIDO VERTICAL</span><strong>Einstein Kids Nanotecnología</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="in3d-section" id="in3d" aria-labelledby="in3d-title">
+        <div class="in3d-heading"><div><p class="eyebrow">09 — MODELADO Y ESCENAS 3D</p><h3 id="in3d-title">IN<em>3D.</em></h3></div><img class="cinema-host" src="assets/proyectos/in3d/katia-presentadora.png" alt="Katia presenta las escenas" loading="lazy" decoding="async"><p>Personajes, renders y escenarios de mis proyectos de modelado 3D.</p></div>
+        <div class="in3d-grid"><article class="in3d-card"><p class="eyebrow">01 / ESCENA 3D</p><h4>El Castillo de Barbie</h4><div class="campaign-carousel in3d-gallery" data-carousel aria-label="Galería de El Castillo de Barbie"><div class="carousel-window" data-carousel-window tabindex="0"><div class="carousel-track" data-carousel-track><figure class="campaign-slide"><img src="assets/proyectos/in3d/barbie-0006.jpg" alt="El Castillo de Barbie — Fotograma 0006" loading="lazy" decoding="async"><figcaption>Fotograma 0006</figcaption></figure>
+<figure class="campaign-slide"><img src="assets/proyectos/in3d/barbie-0029.jpg" alt="El Castillo de Barbie — Fotograma 0029" loading="lazy" decoding="async"><figcaption>Fotograma 0029</figcaption></figure>
+<figure class="campaign-slide"><img src="assets/proyectos/in3d/barbie-0037.jpg" alt="El Castillo de Barbie — Fotograma 0037" loading="lazy" decoding="async"><figcaption>Fotograma 0037</figcaption></figure></div></div><div class="campaign-controls"><button class="carousel-arrow" type="button" data-carousel-prev aria-label="Vista anterior de El Castillo de Barbie">←</button><span class="campaign-counter" data-carousel-counter aria-live="off">01 / 03</span><button class="carousel-arrow" type="button" data-carousel-next aria-label="Vista siguiente de El Castillo de Barbie">→</button><button class="carousel-toggle" type="button" data-carousel-toggle aria-pressed="true">Pausar movimiento</button></div></div></article>
+<article class="in3d-card"><p class="eyebrow">02 / PERSONAJES 3D</p><h4>Funko Pop · Betty, la fea</h4><div class="campaign-carousel in3d-gallery" data-carousel aria-label="Galería de Funko Pop · Betty, la fea"><div class="carousel-window" data-carousel-window tabindex="0"><div class="carousel-track" data-carousel-track><figure class="campaign-slide"><img src="assets/proyectos/in3d/betty-portada.jpg" alt="Funko Pop · Betty, la fea — Portada" loading="lazy" decoding="async"><figcaption>Portada</figcaption></figure>
+<figure class="campaign-slide"><img src="assets/proyectos/in3d/betty-render-8.jpg" alt="Funko Pop · Betty, la fea — Render 8" loading="lazy" decoding="async"><figcaption>Render 8</figcaption></figure>
+<figure class="campaign-slide"><img src="assets/proyectos/in3d/betty-render-9.jpg" alt="Funko Pop · Betty, la fea — Render 9" loading="lazy" decoding="async"><figcaption>Render 9</figcaption></figure></div></div><div class="campaign-controls"><button class="carousel-arrow" type="button" data-carousel-prev aria-label="Vista anterior de Funko Pop · Betty, la fea">←</button><span class="campaign-counter" data-carousel-counter aria-live="off">01 / 03</span><button class="carousel-arrow" type="button" data-carousel-next aria-label="Vista siguiente de Funko Pop · Betty, la fea">→</button><button class="carousel-toggle" type="button" data-carousel-toggle aria-pressed="true">Pausar movimiento</button></div></div></article>
+<article class="in3d-card"><p class="eyebrow">03 / ESCENA 3D</p><h4>Lego</h4><div class="campaign-carousel in3d-gallery" data-carousel aria-label="Galería de Lego"><div class="carousel-window" data-carousel-window tabindex="0"><div class="carousel-track" data-carousel-track><figure class="campaign-slide"><img src="assets/proyectos/in3d/lego-1.jpg" alt="Lego — Personajes" loading="lazy" decoding="async"><figcaption>Personajes</figcaption></figure>
+<figure class="campaign-slide"><img src="assets/proyectos/in3d/lego-3.jpg" alt="Lego — Vista del castillo" loading="lazy" decoding="async"><figcaption>Vista del castillo</figcaption></figure></div></div><div class="campaign-controls"><button class="carousel-arrow" type="button" data-carousel-prev aria-label="Vista anterior de Lego">←</button><span class="campaign-counter" data-carousel-counter aria-live="off">01 / 02</span><button class="carousel-arrow" type="button" data-carousel-next aria-label="Vista siguiente de Lego">→</button><button class="carousel-toggle" type="button" data-carousel-toggle aria-pressed="true">Pausar movimiento</button></div></div></article>
+<article class="in3d-card"><p class="eyebrow">04 / PERSONAJE 3D</p><h4>Edna Moda</h4><div class="campaign-carousel in3d-gallery" ><div class="carousel-window" ><div class="carousel-track" ><figure class="campaign-slide"><img src="assets/proyectos/in3d/edna-moda.jpg" alt="Edna Moda — Escena del personaje" loading="lazy" decoding="async"><figcaption>Escena del personaje</figcaption></figure></div></div></div></article></div>
+      </section>
+      <section class="influencer-section" id="toda-una-influencer" aria-labelledby="influencer-title">
+        <div class="influencer-heading"><div><p class="eyebrow">10 — CONTENIDO PARA INSTAGRAM</p><h3 id="influencer-title">Toda una <em>influencer ;)</em></h3></div>
+          <p>Tomé la iniciativa de grabarme para comunicar la información en video. Fui la única en dar ese paso frente a la cámara y llevar las noticias a Instagram con mi propia voz.</p>
+        </div>
+        <div class="influencer-grid">
+          <a class="influencer-card" href="https://www.instagram.com/reel/DXfmwNPClaG/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Bayer y los precios de medicamentos">
+            <div class="influencer-cover"><img src="assets/proyectos/influencer/DXfmwNPClaG.jpg" alt="Miniatura de Instagram: Bayer y los precios de medicamentos" loading="lazy" decoding="async"></div>
+            <div class="influencer-caption"><span>01 / REEL</span><strong>Bayer y los precios de medicamentos</strong><small>Ver en Instagram ↗</small></div>
+          </a>
+          <a class="influencer-card" href="https://www.instagram.com/reel/DXR2tm4DbT_/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Cruz Verde y la dispensación de medicamentos">
+            <div class="influencer-cover"><img src="assets/proyectos/influencer/DXR2tm4DbT_.jpg" alt="Miniatura de Instagram: Cruz Verde y la dispensación de medicamentos" loading="lazy" decoding="async"></div>
+            <div class="influencer-caption"><span>02 / REEL</span><strong>Cruz Verde y la dispensación de medicamentos</strong><small>Ver en Instagram ↗</small></div>
+          </a>
+          <a class="influencer-card" href="https://www.instagram.com/reel/DW7fgaTgl8e/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Escasez de medicamentos para la salud mental">
+            <div class="influencer-cover"><img src="assets/proyectos/influencer/DW7fgaTgl8e.jpg" alt="Miniatura de Instagram: Escasez de medicamentos para la salud mental" loading="lazy" decoding="async"></div>
+            <div class="influencer-caption"><span>03 / REEL</span><strong>Escasez de medicamentos para la salud mental</strong><small>Ver en Instagram ↗</small></div>
+          </a>
+          <a class="influencer-card" href="https://www.instagram.com/reel/DWhrs5YD0NQ/" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Fiebre amarilla y sarampión antes de viajar">
+            <div class="influencer-cover"><img src="assets/proyectos/influencer/DWhrs5YD0NQ.jpg" alt="Miniatura de Instagram: Fiebre amarilla y sarampión antes de viajar" loading="lazy" decoding="async"></div>
+            <div class="influencer-caption"><span>04 / REEL</span><strong>Fiebre amarilla y sarampión antes de viajar</strong><small>Ver en Instagram ↗</small></div>
+          </a>
+        </div>
+      </section>
+      <section class="tangerine-intro" id="healthy-tangerine" aria-labelledby="tangerine-title">
+        <div class="tangerine-art"><img src="assets/proyectos/tangerine/dulce-geryne.png" alt="Dulce Geryne, personaje de Tangerine, recostada con su traje morado" loading="lazy" decoding="async"></div>
+        <div class="tangerine-copy"><p class="eyebrow">DISEÑO APLICADO A UN PROYECTO REAL</p><h3 id="tangerine-title">Healthy <em>Tangerine.</em></h3><p>¡Ella es Dulce Geryne, la imagen de TANGERINE! Ella es quien se encarga de buscar y ayudar a los niños que necesitan de un apoyo en su salud para crecer grande, fuerte y como todo un/a geni@.</p><a class="text-link" href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer">Visitar Instagram <span>↗</span></a></div>
+      </section>
+    </section>
+
+    <section class="contact-section section-shell page-view" id="contacto" aria-labelledby="contact-title">
+      <div class="section-top"><span>03 — ÚLTIMA PÁGINA (POR AHORA)</span><span>CONTACTO</span></div>
+      <div class="contact-layout">
+      <div class="contact-content">
+        <p class="eyebrow">¿DIBUJAMOS ALGO JUNTOS?</p>
+        <h2 id="contact-title">Hagamos<br><em>realidad tus ideas.</em></h2>
+        <p>Cuéntame qué estás pensando. Me encantará darle forma contigo, trazo a trazo.</p>
+        <div class="contact-links">
+          <button class="chat-start" type="button" data-open-chat aria-controls="contact-chat">Conversar con mi muñequita <span aria-hidden="true">✳</span></button>
+          <a class="email-link" href="mailto:katherineblancoh2003@gmail.com">katherineblancoh2003@gmail.com <span aria-hidden="true">↗</span></a>
+          <a class="email-link" href="https://wa.me/573227407651" target="_blank" rel="noopener noreferrer">WhatsApp · 3227407651 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="contact-doodle" aria-hidden="true"><img src="assets/personaje/katia-casco.jpg" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <a class="instagram-section-link" href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer"><span>ENCUÉNTRAME TAMBIÉN EN</span><strong>Healthy Tangerine <b>↗</b></strong><small>Contenido creativo y productos VitalHealth para niños</small></a>
+      <footer class="site-footer"><a class="footer-brand" href="#inicio">EL ARTE HOY<span>✳</span></a><span>DISEÑADO CON CURIOSIDAD · <span class="year"></span></span><div><a href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer">HEALTHY TANGERINE ↗</a><a href="https://www.behance.net/" target="_blank" rel="noreferrer">BEHANCE ↗</a></div></footer>
+    </section>
+  </main>
+  <button type="button" class="game-launcher" data-open-game aria-label="Abrir el videojuego Katia en vuelo" aria-haspopup="dialog">
+    <img class="game-launcher-face" src="assets/personaje/katia-magica-icono.png" alt="" aria-hidden="true">
+    <span>Jugar</span>
+    <span class="game-sparks" aria-hidden="true"><i>✦</i><i>✧</i><i>✦</i><i>✧</i><i>✦</i><i>✧</i></span>
+  </button>
+  <dialog class="game-dialog" id="flight-game" aria-labelledby="game-title" aria-describedby="game-instructions">
+    <div class="game-shell">
+      <header class="game-header"><div><p class="eyebrow">MINIJUEGO · KATIA ARCADE</p><h2 id="game-title">Katia en <em>vuelo.</em></h2></div><button type="button" class="game-close" aria-label="Cerrar videojuego">×</button></header>
+      <div class="game-scoreboard"><span>Puntos <strong id="game-score">0</strong></span><span>Récord <strong id="game-best">0</strong></span></div>
+      <div class="game-stage">
+        <canvas id="flight-canvas" width="720" height="420" tabindex="0" aria-label="Área de juego. Pulsa espacio o flecha arriba para volar."></canvas>
+        <div class="game-overlay" id="game-overlay">
+          <div class="game-overlay-card"><p class="eyebrow" id="game-state-label">LISTA PARA VOLAR</p><h3 id="game-state-title">¿Empezamos?</h3><p id="game-state-text">Pasa entre las torres de color y suma un punto por cada una.</p><button type="button" class="game-primary" id="game-start">Comenzar vuelo</button><button type="button" class="game-restart" id="game-restart" hidden>Nueva partida</button></div>
+        </div>
+      </div>
+      <div class="game-controls"><p id="game-instructions">Espacio, ↑ o toca la pantalla para volar. P para pausar.</p><div><button type="button" id="game-pause" disabled>Pausar</button><button type="button" id="game-sound" aria-pressed="false">Sonido: no</button></div></div>
+      <p class="game-status" id="game-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-head"><div><p class="eyebrow">PROYECTO EDITORIAL · 2023</p><h2 id="project-dialog-title">Vasiliémos a lo Kandinski</h2></div><button class="dialog-close" type="button" data-close-project>Cerrar <span>×</span></button></header>
+      <iframe class="project-pdf" src="assets/proyectos/periodico-kandinsky.pdf#view=FitH" title="Periódico completo: Vasiliémos a lo Kandinski" loading="lazy"></iframe>
+      <p class="dialog-help">Si el visor no aparece en tu navegador, <a href="assets/proyectos/periodico-kandinsky.pdf" target="_blank" rel="noreferrer">abre el PDF en otra pestaña ↗</a>.</p>
+    </div>
+  </dialog>
+  <div class="topic-menu chat-widget">
+    <section class="chat-panel" id="contact-chat" role="dialog" aria-labelledby="chat-title" hidden>
+      <header class="chat-header"><img src="assets/proyectos/ia-integrada/temas-cara.png" alt=""><div><strong id="chat-title">La Asistente de Katia</strong><small>Guía de contacto</small></div><button class="chat-close" type="button" aria-label="Cerrar conversación">×</button></header>
+      <div class="chat-body" aria-live="polite">
+        <p class="chat-message">¡Hola! ✨ Soy la asistente de Katia. ¿Cómo te gustaría ponerte en contacto?</p>
+        <div class="chat-options" data-chat-options>
+          <button type="button" data-chat-channel="whatsapp">WhatsApp</button>
+          <button type="button" data-chat-channel="email">Correo electrónico</button>
+        </div>
+      </div>
+    </section>
+    <button class="topic-toggle" type="button" aria-expanded="false" aria-controls="contact-chat"><span class="topic-face" aria-hidden="true"><img class="topic-face-normal" src="assets/proyectos/ia-integrada/temas-cara.png" alt=""><img class="topic-face-surprised" src="assets/proyectos/ia-integrada/temas-sorprendida.png" alt=""></span><span>¡Hola!, ¿si?... Deja un mensaje :)</span></button>
+  </div>
+  <a class="instagram-float" href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer" aria-label="Visita Healthy Tangerine en Instagram">
+    <img class="instagram-character" src="assets/proyectos/tangerine/dulce-geryne-saludo.png" alt="" aria-hidden="true">
+    <img class="instagram-logo" src="assets/proyectos/ia-integrada/logo-healthy-tangerine.png" alt="" aria-hidden="true">
+    <span>Healthy Tangerine</span><b>↗</b>
+  </a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#260917"/><stop offset=".45" stop-color="#861e42"/><stop offset=".8" stop-color="#53112d"/><stop offset="1" stop-color="#30091d"/></linearGradient>
+    <pattern id="folds" width="42" height="130" patternUnits="userSpaceOnUse"><path d="M3 0q-8 65 10 130M24 0q-9 65 9 130" fill="none" stroke="#e05c78" stroke-width="7" opacity=".14"/></pattern>
+  </defs>
+  <path d="M0 0h1200v49Q1100 133 1000 52 900 133 800 52 700 133 600 52 500 133 400 52 300 133 200 52 100 133 0 49z" fill="url(#velvet)"/>
+  <path d="M0 0h1200v49Q1100 133 1000 52 900 133 800 52 700 133 600 52 500 133 400 52 300 133 200 52 100 133 0 49z" fill="url(#folds)"/>
+  <path d="M0 49Q100 133 200 52 300 133 400 52 500 133 600 52 700 133 800 52 900 133 1000 52 1100 133 1200 49" fill="none" stroke="#b98a5c" stroke-width="2" opacity=".7"/>
+</svg>

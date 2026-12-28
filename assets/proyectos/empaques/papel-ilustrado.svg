@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="390" viewBox="0 0 600 390">
+  <defs>
+    <g id="gift" stroke="#926687" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M9 35l48 12 32-17-48-12z" fill="#f8d2e2"/>
+      <path d="M12 38v37l44 12V49z" fill="#efbbd2"/>
+      <path d="M56 49v38l30-16V34z" fill="#cbb4e1"/>
+      <path d="M31 43v37l9 3V46zM40 25l48 13 8-5-48-13z" fill="#f7e1a9"/>
+      <path d="M39 23c-25-22-36-2-4 3 4 1 5-1 4-3zM40 23c8-24 31-20 8-2-3 3-6 4-8 2z" fill="#f7e1a9"/>
+    </g>
+    <g id="bag" stroke="#80628d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M13 27l50 3-3 59-47-6z" fill="#d4c0ed"/>
+      <path d="M63 30l15-10-3 57-15 12z" fill="#b5a1d8"/>
+      <path d="M13 27l15-10 50 3-15 10z" fill="#eadbf2"/>
+      <path d="M27 30V17c0-17 23-16 23 2v11" fill="none" stroke="#b17a90" stroke-width="3"/>
+      <path d="M25 51l24 2-1 17-24-3z" fill="#f5d4df"/>
+    </g>
+    <g id="chocolate" stroke="#98667a" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M16 14l44-3 7 64-45 6z" fill="#d6a3a6"/>
+      <path d="M16 14l5-8 43-3-4 8z" fill="#f0c4bf"/>
+      <path d="M60 11l4-8 8 64-5 8z" fill="#b7869d"/>
+      <path d="M20 36l43-4 3 28-44 5z" fill="#f2d6aa"/>
+      <path d="M30 44l23-2m-20 9l17-2" fill="none" stroke-linecap="round"/>
+      <path d="M23 14l4 15 10-1-2-15m5-1l2 15 10-1-2-14" fill="#e7b5af"/>
+    </g>
+    <g id="carton" stroke="#88688d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14 30l39 5 3 54-42-7z" fill="#f4c9df"/>
+      <path d="M53 35l20-12 1 54-18 12z" fill="#cfb5e1"/>
+      <path d="M14 30l12-15 34 2 13 6-20 12z" fill="#e3d4ed"/>
+      <path d="M26 15l-2-9 33 1 3 10z" fill="#efd1e1"/>
+      <path d="M24 6l6-4 31 1-4 4z" fill="#e5b9d0"/>
+      <path d="M24 46l20 3 1 21-20-3z" fill="#f9e5b8"/>
+    </g>
+    <g id="gamebox" stroke="#796588" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M6 35l56 10 35-17-58-10z" fill="#d3c4e9"/>
+      <path d="M6 35v16l56 12V45z" fill="#b7a7d6"/>
+      <path d="M62 45v18l35-18V28z" fill="#d4b4d4"/>
+      <path d="M18 34l32 6 31-13-33-6z" fill="#f0c7d7"/>
+      <path d="M36 33l12-5 9 2-12 5z" fill="#f7dfac"/>
+    </g>
+    <g id="heartbox" stroke="#9a657b" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M43 80C32 69 5 52 8 34c3-19 25-24 36-7 13-18 36-12 38 6 2 19-24 38-39 47z" fill="#c992a9"/>
+      <path d="M43 70C32 59 5 42 8 24c3-19 25-24 36-7C57-1 80 5 82 23c2 19-24 38-39 47z" fill="#efbfd1"/>
+      <path d="M43 58C33 49 18 39 20 28c2-12 17-14 24-3 8-12 24-10 26 2 2 12-17 25-27 31z" fill="#f6d9df"/>
+    </g>
+  </defs>
+  <g opacity=".38">
+    <use href="#gift" transform="translate(16 14) rotate(-13 45 45)"/>
+    <use href="#chocolate" transform="translate(222 12) rotate(17 40 40)"/>
+    <use href="#bag" transform="translate(420 16) rotate(-12 40 45)"/>
+    <use href="#carton" transform="translate(110 145) rotate(13 40 45)"/>
+    <use href="#heartbox" transform="translate(307 153) rotate(-17 40 40)"/>
+    <use href="#gamebox" transform="translate(486 155) rotate(14 45 40)"/>
+    <use href="#chocolate" transform="translate(15 279) rotate(-16 40 40)"/>
+    <use href="#gift" transform="translate(213 286) rotate(12 45 45)"/>
+    <use href="#carton" transform="translate(413 282) rotate(-13 40 45)"/>
+  </g>
+  <g fill="none" stroke="#a67fba" stroke-width="1.6" stroke-linecap="round" opacity=".33">
+    <path d="M146 54v14m-7-7h14 M365 95v12m-6-6h12 M63 211v12m-6-6h12 M245 210v14m-7-7h14 M550 291v12m-6-6h12 M365 333v12m-6-6h12"/>
+    <path d="M170 108q8-8 16 0t16 0 M400 221q8-8 16 0t16 0 M80 354q8-8 16 0t16 0"/>
+  </g>
+</svg>
