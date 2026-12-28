@@ -24,7 +24,8 @@
   pilot.src = 'assets/proyectos/radio-8-9/katia-astronauta.png';
   let state = 'ready', score = 0, best = 0, y = 205, velocity = 0;
   let obstacles = [], distance = 0, lastTime = 0, frame = 0;
-  let audioEnabled = false, audioContext, opener;
+  let audioEnabled = true, audioContext, opener;
+  let musicBus, musicTimer, nextBeat = 0, musicStep = 0;
   try { best = Math.max(0, Number(localStorage.getItem('katia-flight-best')) || 0); } catch {}
   bestEl.textContent = best;
   const colors = ['#b56bdb', '#ec80ae', '#639fd8', '#71b9ad'];
@@ -41,11 +42,81 @@
     ctx.fillStyle = color;
     ctx.fill();
   };
-  const tone = (frequency, duration) => {
-    if (!audioEnabled) return;
+  const getAudio = () => {
     try {
       audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
       if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+      return audioContext;
+    } catch { return null; }
+  };
+  // Original eight-bar melody, played as a soft music box with a warm accompaniment.
+  const melody = [
+    [74, null, 78, 81, null, 78, 76, null],
+    [73, 76, null, 78, 76, null, 71, null],
+    [71, null, 74, 78, 76, null, 74, 71],
+    [69, null, 73, 76, null, 73, 71, null],
+    [78, null, 81, 83, 81, null, 78, 76],
+    [74, 78, null, 81, 78, null, 76, null],
+    [74, null, 71, 74, 76, null, 74, 71],
+    [73, 76, null, 73, 74, null, null, null]
+  ];
+  const chords = [
+    [50, 57, 61, 66], [47, 54, 57, 62], [43, 50, 54, 59], [45, 52, 57, 61],
+    [50, 57, 61, 66], [47, 54, 57, 62], [43, 50, 54, 59], [45, 52, 57, 61]
+  ];
+  const midiHz = (note) => 440 * Math.pow(2, (note - 69) / 12);
+  const musicNote = (note, at, length, volume, type = 'bell') => {
+    if (!musicBus || note == null) return;
+    const frequency = midiHz(note);
+    const partials = type === 'bell' ? [[1, 1], [2, .18], [3, .045]] : [[1, 1], [2, .12]];
+    partials.forEach(([multiple, level]) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = frequency * multiple;
+      gain.gain.setValueAtTime(.0001, at);
+      gain.gain.exponentialRampToValueAtTime(volume * level, at + (type === 'bell' ? .012 : .07));
+      gain.gain.exponentialRampToValueAtTime(.0001, at + length);
+      osc.connect(gain);
+      gain.connect(musicBus);
+      osc.start(at);
+      osc.stop(at + length + .02);
+      osc.onended = () => { osc.disconnect(); gain.disconnect(); };
+    });
+  };
+  const stopMusic = () => {
+    if (musicTimer) window.clearInterval(musicTimer);
+    musicTimer = null;
+    if (musicBus) musicBus.disconnect();
+    musicBus = null;
+  };
+  const startMusic = () => {
+    if (!audioEnabled || musicTimer || !getAudio()) return;
+    musicBus = audioContext.createGain();
+    musicBus.gain.value = .55;
+    musicBus.connect(audioContext.destination);
+    nextBeat = audioContext.currentTime + .06;
+    const stepTime = 60 / 100 / 2;
+    const schedule = () => {
+      if (!musicBus) return;
+      if (nextBeat < audioContext.currentTime) nextBeat = audioContext.currentTime + .04;
+      while (nextBeat < audioContext.currentTime + .25) {
+        const bar = Math.floor(musicStep / 8) % 8;
+        const beat = musicStep % 8;
+        const chord = chords[bar];
+        musicNote(melody[bar][beat], nextBeat, .52, .055);
+        if (beat === 0 || beat === 4) musicNote(chord[0] + (beat ? 12 : 0), nextBeat, .55, .035, 'soft');
+        if (beat % 2 === 0) musicNote(chord[1 + (beat / 2) % 3], nextBeat, .42, .018);
+        nextBeat += stepTime;
+        musicStep = (musicStep + 1) % 64;
+      }
+    };
+    schedule();
+    musicTimer = window.setInterval(schedule, 100);
+  };
+  const tone = (frequency, duration) => {
+    if (!audioEnabled || !getAudio()) return;
+    try {
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
       const now = audioContext.currentTime;
@@ -199,6 +270,7 @@
   };
   const finish = () => {
     state = 'over';
+    stopMusic();
     cancelAnimationFrame(frame);
     pause.disabled = true;
     pause.textContent = 'Pausar';
@@ -239,6 +311,7 @@
   };
   const run = () => {
     state = 'running';
+    startMusic();
     overlay.hidden = true;
     pause.disabled = false;
     pause.textContent = 'Pausar';
@@ -249,6 +322,7 @@
     canvas.focus({ preventScroll: true });
   };
   const newGame = () => {
+    musicStep = 0;
     score = 0;
     y = 205;
     velocity = -275;
@@ -266,6 +340,7 @@
   const pauseGame = () => {
     if (state !== 'running') return;
     state = 'paused';
+    stopMusic();
     cancelAnimationFrame(frame);
     pause.disabled = true;
     status.textContent = 'Vuelo en pausa.';
@@ -316,12 +391,17 @@
   sound.addEventListener('click', () => {
     audioEnabled = !audioEnabled;
     sound.setAttribute('aria-pressed', String(audioEnabled));
-    sound.textContent = audioEnabled ? 'Sonido: sí' : 'Sonido: no';
-    if (audioEnabled) tone(520, .1);
+    sound.textContent = audioEnabled ? 'Música y sonido: sí' : 'Música y sonido: no';
+    if (!audioEnabled) stopMusic();
+    else {
+      tone(520, .1);
+      if (state === 'running') startMusic();
+    }
   });
   dialog.querySelector('.game-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     if (state === 'running') pauseGame();
+    stopMusic();
     cancelAnimationFrame(frame);
     opener?.focus({ preventScroll: true });
   });
