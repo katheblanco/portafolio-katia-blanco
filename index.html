@@ -10,16 +10,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=autor-2">
-  <link rel="stylesheet" href="game.css">
-  <script src="script.js" defer></script>
-  <script src="game.js?v=musica-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=menu-privacidad-1">
+  <link rel="stylesheet" href="game.css?v=vuelo-2">
+  <script src="script.js?v=menu-privacidad-1" defer></script>
+  <script src="game.js?v=vuelo-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="masthead-mini" href="#inicio" aria-label="Ir al inicio">EL ARTE HOY <span>✳</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú"><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 13c0-5 5-8 11-8s11 3 11 8H5Z" fill="#f6bd72" stroke="#713e2d" stroke-width="1.5"/><path d="m11 9 2 1m5-2 2 1m2 2 2-1" stroke="#fff1bb" stroke-width="1.5" stroke-linecap="round"/><path d="m5 16 4-2 4 2 4-2 4 2 5-2 2 2" fill="none" stroke="#83bb78" stroke-width="2.5" stroke-linecap="round"/><path d="M5 19h22" stroke="#a95637" stroke-width="4" stroke-linecap="round"/><path d="M5 23h22c-1 4-5 5-11 5S6 27 5 23Z" fill="#f6bd72" stroke="#713e2d" stroke-width="1.5"/></svg>
+      <span class="menu-label">Menú</span>
+    </button>
     <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
       <a class="character-link" href="#sobre-mi"><img src="assets/personaje/pose-1.png" alt="" aria-hidden="true"><span>Sobre mí</span></a>
       <details class="header-projects" data-topic-menu>
@@ -297,7 +300,7 @@
       <section class="radio-section" id="radio-8-9" aria-labelledby="radio-title">
         <div class="radio-heading">
           <div><p class="eyebrow">08 — PRODUCCIÓN AUDIOVISUAL</p><h3 id="radio-title">Estación <em>8/9</em></h3></div>
-          <p>Una colección de animación, contenido creativo y piezas audiovisuales.</p>
+          <p>Una colección de animación, contenido creativo y piezas audiovisuales. <strong>Haz clic o toca un planeta para ver su video.</strong></p>
         </div>
         <div class="orbit-scene" hidden>
           <div class="orbit-universe" aria-label="Mapa de planetas audiovisuales">
@@ -393,9 +396,15 @@
       <div class="contact-doodle" aria-hidden="true"><img src="assets/personaje/katia-casco.jpg" alt="" loading="lazy" decoding="async"></div>
       </div>
       <a class="instagram-section-link" href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer"><span>ENCUÉNTRAME TAMBIÉN EN</span><strong>Healthy Tangerine <b>↗</b></strong><small>Contenido creativo y productos VitalHealth para niños</small></a>
-      <footer class="site-footer"><a class="footer-brand" href="#inicio">EL ARTE HOY<span>✳</span></a><span>DISEÑADO CON CURIOSIDAD · <span class="year"></span></span><div><a href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer">HEALTHY TANGERINE ↗</a><a href="https://www.behance.net/" target="_blank" rel="noreferrer">BEHANCE ↗</a></div></footer>
     </section>
   </main>
+  <template id="section-footer-template">
+    <footer class="site-footer section-legal-footer">
+      <a class="footer-brand" href="#inicio">EL MUNDO DE KATIA<span>✳</span></a>
+      <span>© <span class="year"></span> Katherine Felicity Blanco Herrera · Katia White</span>
+      <div><a href="privacy.html">Política de privacidad</a><a href="https://www.instagram.com/healthytangerine/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+    </footer>
+  </template>
   <button type="button" class="game-launcher" data-open-game aria-label="Abrir el videojuego Katia en vuelo" aria-haspopup="dialog">
     <img class="game-launcher-face" src="assets/personaje/katia-magica-icono.png" alt="" aria-hidden="true">
     <span>Jugar</span>
@@ -404,11 +413,11 @@
   <dialog class="game-dialog" id="flight-game" aria-labelledby="game-title" aria-describedby="game-instructions">
     <div class="game-shell">
       <header class="game-header"><div><p class="eyebrow">MINIJUEGO · KATIA ARCADE</p><h2 id="game-title">Katia en <em>vuelo.</em></h2></div><button type="button" class="game-close" aria-label="Cerrar videojuego">×</button></header>
-      <div class="game-scoreboard"><span>Puntos <strong id="game-score">0</strong></span><span>Récord <strong id="game-best">0</strong></span></div>
+      <div class="game-scoreboard"><span><span aria-hidden="true">★</span> Puntos <strong id="game-score">0</strong></span><span>Récord <strong id="game-best">0</strong></span><span>Escenario <strong id="game-scene">Cielo pastel</strong></span></div>
       <div class="game-stage">
         <canvas id="flight-canvas" width="720" height="420" tabindex="0" aria-label="Área de juego. Pulsa espacio o flecha arriba para volar."></canvas>
         <div class="game-overlay" id="game-overlay">
-          <div class="game-overlay-card"><p class="eyebrow" id="game-state-label">LISTA PARA VOLAR</p><h3 id="game-state-title">¿Empezamos?</h3><p id="game-state-text">Pasa entre las torres de color y suma un punto por cada una.</p><button type="button" class="game-primary" id="game-start">Comenzar vuelo</button><button type="button" class="game-restart" id="game-restart" hidden>Nueva partida</button></div>
+          <div class="game-overlay-card"><p class="eyebrow" id="game-state-label">LISTA PARA VOLAR</p><h3 id="game-state-title">¿Empezamos?</h3><p id="game-state-text">Recoge una estrella por cada par de columnas. Cada estrella vale 10 puntos. El escenario cambia cada 50 puntos y llegarás a la Luna con 1000.</p><button type="button" class="game-primary" id="game-start">Comenzar vuelo</button><button type="button" class="game-restart" id="game-restart" hidden>Nueva partida</button></div>
         </div>
       </div>
       <div class="game-controls"><p id="game-instructions">Espacio, ↑ o toca la pantalla para volar. P para pausar.</p><div><button type="button" id="game-pause" disabled>Pausar</button><button type="button" id="game-sound" aria-pressed="true">Música y sonido: sí</button></div></div>

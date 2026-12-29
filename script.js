@@ -1,3 +1,10 @@
+const footerTemplate = document.querySelector('#section-footer-template');
+if (footerTemplate) {
+  document.querySelectorAll('.page-view').forEach((view) => {
+    view.append(footerTemplate.content.cloneNode(true));
+  });
+}
+
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.main-nav');
 
@@ -49,7 +56,7 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
 }
 
-document.querySelector('.year').textContent = new Date().getFullYear();
+document.querySelectorAll('.year').forEach((year) => { year.textContent = new Date().getFullYear(); });
 
 const characterVideo = document.querySelector('.character-video');
 const videoToggle = document.querySelector('.video-toggle');

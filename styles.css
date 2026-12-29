@@ -625,3 +625,20 @@
 .author-credit-alias{font:13px/1.4 var(--sans);color:#53554e}
 .author-credit-alias em{font:600 italic 1.25em var(--serif);color:#a81780}
 @media(max-width:600px){.author-credit,.author-credit-names{flex-direction:column;align-items:center;gap:5px}.author-credit{padding:14px 8px}}
+
+/* Menú móvil y pie de página */
+@media(max-width:760px){
+  .site-header .menu-toggle{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;width:auto;height:38px;padding:4px 11px;border:1px solid #80668d;border-radius:999px;color:#fff;background:#352443;cursor:pointer}
+  .menu-toggle svg{width:25px;height:25px;flex:none}
+  .site-header .menu-toggle .menu-label,.site-header .menu-toggle[aria-expanded] .menu-label{width:auto;height:auto;background:none;transform:none;font:600 13px var(--sans);color:#fff}
+  .site-header .menu-toggle[aria-expanded=true]{background:#613878;border-color:#d6a4f0}
+}
+.section-legal-footer{margin-top:30px;flex-wrap:wrap;line-height:1.6}
+.section-legal-footer a{font-size:11px;letter-spacing:0}
+.section-legal-footer .footer-brand{font-size:10px;letter-spacing:.09em}
+.section-legal-footer>div{flex-wrap:wrap;gap:14px}
+.privacy-page{max-width:800px;margin:0 auto;padding:32px 6vw 48px;line-height:1.7}
+.privacy-page h1,.privacy-page h2{font-family:var(--serif);line-height:1.2}
+.privacy-page h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.045em}
+.privacy-page h2{margin-top:30px;font-size:25px}
+.privacy-page a{color:#942074;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}

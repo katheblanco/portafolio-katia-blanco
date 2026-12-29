@@ -24,6 +24,7 @@
   pilot.src = 'assets/proyectos/radio-8-9/katia-astronauta.png';
   let state = 'ready', score = 0, best = 0, y = 205, velocity = 0;
   let obstacles = [], distance = 0, lastTime = 0, frame = 0;
+  let sparkles = [], lastMilestone = 0;
   let audioEnabled = true, audioContext, opener;
   let musicBus, musicTimer, nextBeat = 0, musicStep = 0;
   try { best = Math.max(0, Number(localStorage.getItem('katia-flight-best')) || 0); } catch {}
@@ -93,7 +94,7 @@
   const startMusic = () => {
     if (!audioEnabled || musicTimer || !getAudio()) return;
     musicBus = audioContext.createGain();
-    musicBus.gain.value = .55;
+    musicBus.gain.value = .9;
     musicBus.connect(audioContext.destination);
     nextBeat = audioContext.currentTime + .06;
     const stepTime = 60 / 100 / 2;
@@ -114,7 +115,7 @@
     schedule();
     musicTimer = window.setInterval(schedule, 100);
   };
-  const tone = (frequency, duration) => {
+  const tone = (frequency, duration, endFrequency = frequency) => {
     if (!audioEnabled || !getAudio()) return;
     try {
       const oscillator = audioContext.createOscillator();
@@ -122,13 +123,58 @@
       const now = audioContext.currentTime;
       oscillator.type = 'sine';
       oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(.035, now);
+      oscillator.frequency.setValueAtTime(frequency, now);
+      oscillator.frequency.exponentialRampToValueAtTime(endFrequency, now + duration);
+      gain.gain.setValueAtTime(.075, now);
       gain.gain.exponentialRampToValueAtTime(.001, now + duration);
       oscillator.connect(gain);
       gain.connect(audioContext.destination);
       oscillator.start(now);
       oscillator.stop(now + duration);
     } catch {}
+  };
+  const chime = (notes) => notes.forEach((note, index) => {
+    window.setTimeout(() => tone(midiHz(note), .19), index * 85);
+  });
+  const sceneName = () => score >= 1000 ? 'Luna' : score >= 750 ? 'Desierto nocturno' : score >= 500 ? 'Desierto' : score >= 250 ? 'Atardecer' : 'Cielo pastel';
+  const sceneLabel = dialog.querySelector('#game-scene');
+  const colorMix = (a, b, t) => {
+    const x = parseInt(a.slice(1), 16), z = parseInt(b.slice(1), 16);
+    return '#' + [16, 8, 0].map((shift) => Math.round(((x >> shift) & 255) * (1 - t) + ((z >> shift) & 255) * t).toString(16).padStart(2, '0')).join('');
+  };
+  const skies = [
+    ['#9b83d6','#e7b9e2','#ffd7bd','#c39edb','#a786c7'],
+    ['#7965b4','#ed9bb7','#ffc498','#b385b3','#936f9f'],
+    ['#a46a9b','#f3a06d','#f8cb85','#d29867','#b87b51'],
+    ['#473d79','#916495','#e39b89','#936880','#745372'],
+    ['#100e30','#292653','#514a78','#494168','#36304e']
+  ];
+  const sceneColors = () => {
+    const progress = Math.min(20, Math.floor(score / 50)) / 5;
+    const index = Math.min(3, Math.floor(progress));
+    return skies[index].map((color, i) => colorMix(color, skies[index + 1][i], Math.min(1, progress - index)));
+  };
+  const drawStar = (x, top, radius, alpha = 1) => {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, top);
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const angle = -Math.PI / 2 + i * Math.PI / 5;
+      const r = i % 2 ? radius * .46 : radius;
+      const px = Math.cos(angle) * r, py = Math.sin(angle) * r;
+      if (!i) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.shadowColor = '#ffda70';
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = '#ffe591';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#d58b3b';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
   };
   const drawCloud = (x, top, scale, color) => {
     ctx.save();
@@ -145,28 +191,44 @@
     ctx.restore();
   };
   const drawBackground = () => {
+    const palette = sceneColors();
     const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#9b83d6');
-    sky.addColorStop(.58, '#e7b9e2');
-    sky.addColorStop(1, '#ffd7bd');
+    sky.addColorStop(0, palette[0]);
+    sky.addColorStop(.58, palette[1]);
+    sky.addColorStop(1, palette[2]);
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#fff0bd';
+    ctx.fillStyle = score >= 750 ? '#e2ddff' : '#fff0bd';
     ctx.beginPath();
     ctx.arc(580, 72, 35, 0, Math.PI * 2);
     ctx.fill();
-    for (let i = 0; i < 24; i++) {
+    if (score >= 750) {
+      ctx.fillStyle = '#b0a6d6';
+      [[568,61,7],[591,78,9],[575,90,4]].forEach(([cx, cy, r]) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); });
+    }
+    for (let i = 0; i < (score >= 500 ? 65 : 24); i++) {
       const x = ((i * 83 + 31 - distance * .09) % 780 + 780) % 780 - 30;
       const top = 18 + (i * 47) % 230;
       ctx.fillStyle = 'rgba(255,248,224,.75)';
       ctx.fillRect(x, top, 2, 2);
     }
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < (score >= 500 ? 0 : 5); i++) {
       const x = ((i * 190 + 50 - distance * .16) % 950 + 950) % 950 - 80;
       drawCloud(x, 75 + (i * 67) % 190, .65 + (i % 3) * .18, 'rgba(255,239,250,.53)');
     }
+    if (score >= 250 && score < 900) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, (score - 200) / 300, (950 - score) / 200);
+      ctx.fillStyle = '#a76d57';
+      for (let i = 0; i < 4; i++) {
+        const x = ((i * 240 - distance * .06) % 960 + 960) % 960 - 100;
+        ctx.beginPath(); ctx.moveTo(x - 38, 327); ctx.lineTo(x - 19, 296 - i * 4);
+        ctx.lineTo(x + 5, 293 - i * 4); ctx.lineTo(x + 31, 327); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
     for (let layer = 0; layer < 2; layer++) {
-      ctx.fillStyle = layer ? '#a786c7' : '#c39edb';
+      ctx.fillStyle = palette[layer ? 4 : 3];
       ctx.beginPath();
       ctx.moveTo(0, FLOOR);
       for (let x = 0; x <= W + 8; x += 8) {
@@ -176,6 +238,21 @@
       ctx.lineTo(W, FLOOR);
       ctx.closePath();
       ctx.fill();
+    }
+    if (score >= 750) {
+      ctx.fillStyle = '#77708f';
+      for (let i = 0; i < 7; i++) {
+        const x = ((i * 137 - distance * .3) % 820 + 820) % 820 - 50;
+        ctx.beginPath(); ctx.ellipse(x, 380, 14 + i % 3 * 5, 3, 0, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    if (score >= 500 && score < 750) {
+      ctx.strokeStyle = 'rgba(255,214,154,.48)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 8; i++) {
+        const x = ((i * 110 - distance * .3) % 820 + 820) % 820 - 50;
+        ctx.beginPath(); ctx.moveTo(x, 374); ctx.quadraticCurveTo(x + 17, 367, x + 36, 373); ctx.stroke();
+      }
     }
   };
   const drawTower = (x, edge, top, color) => {
@@ -210,6 +287,7 @@
     obstacles.forEach((obstacle) => {
       drawTower(obstacle.x, obstacle.center - GAP / 2, true, obstacle.color);
       drawTower(obstacle.x, obstacle.center + GAP / 2, false, obstacle.color);
+      if (!obstacle.passed) drawStar(obstacle.x + WIDTH / 2, obstacle.center, 13);
     });
     ctx.fillStyle = '#76588d';
     ctx.fillRect(0, FLOOR, W, H - FLOOR);
@@ -233,6 +311,7 @@
       rounded(-15, -15, 30, 30, 14, '#f7d0e8');
     }
     ctx.restore();
+    sparkles.forEach((spark) => drawStar(spark.x, spark.y, 7 * spark.life / .55, spark.life / .55));
   };
   const newObstacle = (x) => ({
     x,
@@ -242,6 +321,7 @@
   });
   const updateScores = () => {
     scoreEl.textContent = score;
+    if (sceneLabel) sceneLabel.textContent = sceneName();
     if (score > best) {
       best = score;
       bestEl.textContent = best;
@@ -254,7 +334,7 @@
     if (kind === 'ready') {
       label.textContent = 'LISTA PARA VOLAR';
       title.textContent = '¿Empezamos?';
-      description.textContent = 'Pasa entre las torres de color y suma un punto por cada una.';
+      description.textContent = 'Recoge una estrella por cada par de columnas. Cada estrella vale 10 puntos. El escenario cambia cada 50 puntos y llegarás a la Luna con 1000.';
       start.textContent = 'Comenzar vuelo';
     } else if (kind === 'paused') {
       label.textContent = 'VUELO EN PAUSA';
@@ -275,7 +355,7 @@
     pause.disabled = true;
     pause.textContent = 'Pausar';
     status.textContent = 'Fin del vuelo. Puntuación: ' + score + '.';
-    tone(180, .25);
+    tone(240, .32, 95);
     showOverlay('over');
     start.focus({ preventScroll: true });
   };
@@ -285,16 +365,26 @@
     lastTime = time;
     const speed = Math.min(205, 150 + score * 1.7);
     distance += speed * dt;
+    sparkles = sparkles.map((spark) => ({ x: spark.x + spark.vx * dt, y: spark.y + spark.vy * dt, vx: spark.vx, vy: spark.vy, life: spark.life - dt })).filter((spark) => spark.life > 0);
     velocity = Math.min(430, velocity + 820 * dt);
     y += velocity * dt;
     obstacles.forEach((obstacle) => {
       obstacle.x -= speed * dt;
       if (!obstacle.passed && obstacle.x + WIDTH < PLAYER_X - 12) {
         obstacle.passed = true;
-        score++;
+        score += 10;
+        for (let i = 0; i < 9; i++) {
+          const angle = i * Math.PI * 2 / 9;
+          sparkles.push({ x: PLAYER_X, y, vx: Math.cos(angle) * 65, vy: Math.sin(angle) * 65, life: .55 });
+        }
         updateScores();
-        status.textContent = 'Puntos: ' + score;
-        tone(720, .12);
+        status.textContent = 'Estrella recogida. Puntos: ' + score;
+        const milestone = Math.floor(score / 50);
+        if (milestone > lastMilestone) {
+          lastMilestone = milestone;
+          chime([76, 79, 83]);
+          status.textContent += '. Escenario: ' + sceneName();
+        } else chime([79, 84]);
       }
     });
     obstacles = obstacles.filter((obstacle) => obstacle.x > -WIDTH - 8);
@@ -323,6 +413,8 @@
   };
   const newGame = () => {
     musicStep = 0;
+    sparkles = [];
+    lastMilestone = 0;
     score = 0;
     y = 205;
     velocity = -275;
@@ -335,7 +427,7 @@
   const jump = () => {
     if (state !== 'running') return;
     velocity = -310;
-    tone(520, .09);
+    tone(420, .11, 650);
   };
   const pauseGame = () => {
     if (state !== 'running') return;
